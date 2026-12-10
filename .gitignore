@@ -35,3 +35,6 @@ yarn-error.log*
 *.pem
 
 backlog.md
+
+/resources/
+/.kiro/
