@@ -7,3 +7,5 @@ passlib
 google-auth
 python-jose[cryptography]
 requests
+email-validator
+slowapi
