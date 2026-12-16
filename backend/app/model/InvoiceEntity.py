@@ -18,10 +18,10 @@ class InvoiceEntity(TimestampAddIn, BaseEntity):
         BigInteger, Identity(always=True), primary_key=True
     )
     client_id: Mapped[int] = mapped_column(
-        ForeignKey("clients.client_id"), index=True
+        BigInteger, ForeignKey("clients.client_id"), index=True
     )
     session_id: Mapped[int | None] = mapped_column(
-        ForeignKey("sessions.session_id"), index=True
+        BigInteger, ForeignKey("sessions.session_id"), index=True
     )
     # Object path in a private GCS bucket (served via signed URLs), not a Cloudinary asset.
     invoice_file_path: Mapped[str]

@@ -17,7 +17,7 @@ class SiteMediaEntity(TimestampAddIn, BaseEntity):
     )
     slot_key: Mapped[str] = mapped_column(index=True)
     media_asset_id: Mapped[int] = mapped_column(
-        ForeignKey("media_assets.media_asset_id"), index=True
+        BigInteger, ForeignKey("media_assets.media_asset_id"), index=True
     )
     sort_order: Mapped[int] = mapped_column(server_default="0")
 

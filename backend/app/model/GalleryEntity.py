@@ -38,13 +38,13 @@ class GalleryEntity(TimestampAddIn, BaseEntity):
     # Hash of the client-entered access code; never store the code itself.
     access_code_hash: Mapped[str | None] = mapped_column(unique=True)
     client_id: Mapped[int | None] = mapped_column(
-        ForeignKey("clients.client_id"), index=True
+        BigInteger, ForeignKey("clients.client_id"), index=True
     )
     session_id: Mapped[int | None] = mapped_column(
-        ForeignKey("sessions.session_id"), index=True
+        BigInteger, ForeignKey("sessions.session_id"), index=True
     )
     cover_media_asset_id: Mapped[int | None] = mapped_column(
-        ForeignKey("media_assets.media_asset_id"), index=True
+        BigInteger, ForeignKey("media_assets.media_asset_id"), index=True
     )
     expires_at: Mapped[datetime | None] = mapped_column(index=True)
     expired_at: Mapped[datetime | None]

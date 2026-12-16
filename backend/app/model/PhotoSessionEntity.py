@@ -21,10 +21,10 @@ class PhotoSessionEntity(TimestampAddIn, BaseEntity):
         BigInteger, Identity(always=True), primary_key=True
     )
     client_id: Mapped[int] = mapped_column(
-        ForeignKey("clients.client_id"), index=True
+        BigInteger, ForeignKey("clients.client_id"), index=True
     )
     package_id: Mapped[int] = mapped_column(
-        ForeignKey("packages.package_id"), index=True
+        BigInteger, ForeignKey("packages.package_id"), index=True
     )
     session_datetime: Mapped[datetime] = mapped_column(index=True)
     location: Mapped[str | None]

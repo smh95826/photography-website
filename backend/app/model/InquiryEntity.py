@@ -28,11 +28,11 @@ class InquiryEntity(TimestampAddIn, BaseEntity):
     status: Mapped[str] = mapped_column(server_default="new")
     # Set once the inquiry becomes a client.
     client_id: Mapped[int | None] = mapped_column(
-        ForeignKey("clients.client_id"), index=True
+        BigInteger, ForeignKey("clients.client_id"), index=True
     )
     # Booking-form fields.
     package_id: Mapped[int | None] = mapped_column(
-        ForeignKey("packages.package_id"), index=True
+        BigInteger, ForeignKey("packages.package_id"), index=True
     )
     preferred_date: Mapped[date | None]
     autoresponse_sent_at: Mapped[datetime | None]

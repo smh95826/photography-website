@@ -20,14 +20,14 @@ class BlogPostEntity(TimestampAddIn, BaseEntity):
     title: Mapped[str]
     excerpt: Mapped[str | None]
     cover_media_asset_id: Mapped[int | None] = mapped_column(
-        ForeignKey("media_assets.media_asset_id"), index=True
+        BigInteger, ForeignKey("media_assets.media_asset_id"), index=True
     )
     content: Mapped[dict[str, Any]] = mapped_column(server_default=text("'{}'::jsonb"))
     status: Mapped[str] = mapped_column(server_default="draft")
     published_at: Mapped[datetime | None] = mapped_column(index=True)
 
     author_admin_id: Mapped[int | None] = mapped_column(
-        ForeignKey("admins.admin_id"), index=True
+        BigInteger, ForeignKey("admins.admin_id"), index=True
     )
 
     cover: Mapped["MediaAssetEntity | None"] = relationship(
