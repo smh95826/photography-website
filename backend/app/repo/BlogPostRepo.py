@@ -24,11 +24,10 @@ class BlogPostRepo:
                     .where(BlogCategoryEntity.slug == category_slug))
         return stmt
 
-    # Get one published post with cover, author and categories
+    # Get one published post with author and categories
     def get_published_by_slug(self, slug: str) -> BlogPostEntity | None:
         stmt = (self._published_stmt()
-                .options(joinedload(BlogPostEntity.cover),
-                         joinedload(BlogPostEntity.author),
+                .options(joinedload(BlogPostEntity.author),
                          selectinload(BlogPostEntity.categories))
                 .where(BlogPostEntity.slug == slug))
         return self.db.scalars(stmt).first()
@@ -37,8 +36,7 @@ class BlogPostRepo:
     def list_published(self, *, limit: int = 10, offset: int = 0,
                        category_slug: str | None = None) -> Sequence[BlogPostEntity]:
         stmt = (self._published_stmt(category_slug)
-                .options(joinedload(BlogPostEntity.cover),
-                         selectinload(BlogPostEntity.categories))
+                .options(selectinload(BlogPostEntity.categories))
                 .order_by(BlogPostEntity.published_at.desc(), BlogPostEntity.blog_post_id.desc())
                 .limit(limit)
                 .offset(offset))

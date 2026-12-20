@@ -11,15 +11,7 @@ class GalleryEntity(TimestampAddIn, BaseEntity):
     __tablename__ = "galleries"
     __table_args__ = (
         CheckConstraint(
-            "gallery_type IN ('client','portfolio')", name="gallery_type_valid"
-        ),
-        CheckConstraint(
             "status IN ('active','expired','purging','purged')", name="status_valid"
-        ),
-        CheckConstraint(
-            "gallery_type <> 'client' "
-            "OR (expires_at IS NOT NULL AND access_code_hash IS NOT NULL)",
-            name="client_requires_expiry_and_code",
         ),
     )
 
@@ -30,13 +22,11 @@ class GalleryEntity(TimestampAddIn, BaseEntity):
     public_id: Mapped[uuid.UUID] = mapped_column(
         unique=True, server_default=text("uuidv7()")
     )
-    slug: Mapped[str | None] = mapped_column(unique=True)
     title: Mapped[str]
     description: Mapped[str | None]
-    gallery_type: Mapped[str]
     status: Mapped[str] = mapped_column(server_default="active")
     # Hash of the client-entered access code; never store the code itself.
-    access_code_hash: Mapped[str | None] = mapped_column(unique=True)
+    access_code_hash: Mapped[str] = mapped_column(unique=True)
     client_id: Mapped[int | None] = mapped_column(
         BigInteger, ForeignKey("clients.client_id"), index=True
     )
@@ -46,7 +36,7 @@ class GalleryEntity(TimestampAddIn, BaseEntity):
     cover_media_asset_id: Mapped[int | None] = mapped_column(
         BigInteger, ForeignKey("media_assets.media_asset_id"), index=True
     )
-    expires_at: Mapped[datetime | None] = mapped_column(index=True)
+    expires_at: Mapped[datetime] = mapped_column(index=True)
     expired_at: Mapped[datetime | None]
     purged_at: Mapped[datetime | None]
 

@@ -7,7 +7,6 @@ from app.repo.BlogCategoryRepo import BlogCategoryRepo
 from app.repo.BlogPostRepo import BlogPostRepo
 from app.schema.BlogCategorySchema import BlogCategoryPublicResponse
 from app.schema.BlogPostSchema import BlogPostListResponse, BlogPostPublicResponse, BlogPostSummary
-from app.service.MediaService import to_media_public
 
 router = APIRouter(prefix="/api/blog", tags=["blog"])
 
@@ -17,7 +16,7 @@ def _to_summary(post: BlogPostEntity) -> BlogPostSummary:
         slug=post.slug,
         title=post.title,
         excerpt=post.excerpt,
-        cover=to_media_public(post.cover),
+        cover_image=post.cover_image,
         published_at=post.published_at,
         categories=[BlogCategoryPublicResponse.model_validate(c) for c in post.categories],
     )

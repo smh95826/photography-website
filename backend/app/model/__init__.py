@@ -12,7 +12,6 @@ from .MediaAssetEntity import MediaAssetEntity
 from .PackageEntity import PackageEntity
 from .PageEntity import PageEntity
 from .PhotoSessionEntity import PhotoSessionEntity
-from .SiteMediaEntity import SiteMediaEntity
 from .TestimonialEntity import TestimonialEntity
 
 __all__ = [
@@ -30,6 +29,5 @@ __all__ = [
     "PackageEntity",
     "PageEntity",
     "PhotoSessionEntity",
-    "SiteMediaEntity",
     "TestimonialEntity",
 ]

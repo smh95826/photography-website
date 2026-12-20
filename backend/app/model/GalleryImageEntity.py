@@ -12,7 +12,7 @@ class GalleryImageEntity(BaseEntity):
     gallery_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("galleries.gallery_id", ondelete="CASCADE"), primary_key=True
     )
-    # No cascade: deleting the Cloudinary file is a separate, retryable step.
+    # No cascade: deleting the R2 objects is a separate, retryable step.
     media_asset_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("media_assets.media_asset_id"), primary_key=True, index=True
     )

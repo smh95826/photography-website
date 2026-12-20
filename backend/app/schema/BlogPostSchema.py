@@ -5,7 +5,6 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from .BlogCategorySchema import BlogCategoryPublicResponse
 from .Common import SLUG_PATTERN
-from .MediaAssetSchema import MediaPublic
 
 BlogPostStatus = Literal["draft", "published"]
 
@@ -14,7 +13,7 @@ class BlogPostCreate(BaseModel):
     slug: str = Field(min_length=1, max_length=200, pattern=SLUG_PATTERN)
     title: str = Field(min_length=1, max_length=200)
     excerpt: str | None = Field(default=None, max_length=1000)
-    cover_media_asset_id: int | None = None
+    cover_image: str | None = Field(default=None, max_length=300)
     content: dict[str, Any] = Field(default_factory=dict)
     status: BlogPostStatus = "draft"
     published_at: AwareDatetime | None = None
@@ -26,7 +25,7 @@ class BlogPostUpdate(BaseModel):
     slug: str | None = Field(default=None, min_length=1, max_length=200, pattern=SLUG_PATTERN)
     title: str | None = Field(default=None, min_length=1, max_length=200)
     excerpt: str | None = Field(default=None, max_length=1000)
-    cover_media_asset_id: int | None = None
+    cover_image: str | None = Field(default=None, max_length=300)
     content: dict[str, Any] | None = None
     status: BlogPostStatus | None = None
     published_at: AwareDatetime | None = None
@@ -47,7 +46,7 @@ class BlogPostSummary(BaseModel):
     slug: str
     title: str
     excerpt: str | None
-    cover: MediaPublic | None
+    cover_image: str | None
     published_at: datetime
     categories: list[BlogCategoryPublicResponse]
 

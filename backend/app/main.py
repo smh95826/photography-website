@@ -8,7 +8,6 @@ from app.controller import (
     InquiryController,
     PackageController,
     PageController,
-    PortfolioController,
     SiteController,
     TestimonialController,
 )
@@ -20,7 +19,6 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 app.include_router(PageController.router)
 app.include_router(SiteController.router)
-app.include_router(PortfolioController.router)
 app.include_router(TestimonialController.router)
 app.include_router(PackageController.router)
 app.include_router(BlogController.router)

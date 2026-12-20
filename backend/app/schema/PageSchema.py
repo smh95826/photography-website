@@ -4,7 +4,6 @@ from typing import Any
 from pydantic import BaseModel, ConfigDict, Field
 
 from .Common import SLUG_PATTERN
-from .MediaAssetSchema import MediaPublic
 
 
 class PageCreate(BaseModel):
@@ -41,5 +40,3 @@ class PagePublicResponse(BaseModel):
     title: str
     published_content: dict[str, Any]
     published_at: datetime | None
-    # Images referenced in published_content by "media_asset_id", keyed by that id.
-    media: dict[int, MediaPublic] = Field(default_factory=dict)

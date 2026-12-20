@@ -23,7 +23,7 @@ class InvoiceEntity(TimestampAddIn, BaseEntity):
     session_id: Mapped[int | None] = mapped_column(
         BigInteger, ForeignKey("sessions.session_id"), index=True
     )
-    # Object path in a private GCS bucket (served via signed URLs), not a Cloudinary asset.
+    # Object path in a private GCS bucket (served via signed URLs), not a media asset.
     invoice_file_path: Mapped[str]
     invoice_amount: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     currency: Mapped[str] = mapped_column(server_default="USD")

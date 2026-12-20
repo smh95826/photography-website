@@ -1,43 +1,56 @@
-from typing import Any, Iterable
+import boto3
+from botocore.config import Config
 
-from app.config.CloudinaryConfig import CLOUDINARY_CLOUD_NAME
+from app.config import R2Config
 from app.model.MediaAssetEntity import MediaAssetEntity
-from app.schema.MediaAssetSchema import MediaPublic
+from app.schema.GallerySchema import GalleryPublicImage
 
-# Key that marks an image reference inside CMS JSON (pages.published_content).
-MEDIA_REF_KEY = "media_asset_id"
+_client = None
 
 
-def to_media_public(asset: MediaAssetEntity | None) -> MediaPublic | None:
-    """Build the public view of an asset. Only public ('upload') assets are exposed here;
-    authenticated assets need signed URLs and belong to client galleries, so they return None."""
-    if asset is None or asset.delivery_type != "upload":
-        return None
-    url = (f"https://res.cloudinary.com/{CLOUDINARY_CLOUD_NAME}/{asset.resource_type}"
-           f"/upload/f_auto,q_auto/{asset.cloudinary_public_id}")
-    return MediaPublic(
+def _r2_client():
+    """S3-compatible client for R2, created on first use."""
+    global _client
+    if _client is None:
+        _client = boto3.client(
+            "s3",
+            endpoint_url=R2Config.R2_ENDPOINT_URL,
+            aws_access_key_id=R2Config.R2_ACCESS_KEY_ID,
+            aws_secret_access_key=R2Config.R2_SECRET_ACCESS_KEY,
+            region_name="auto",
+            config=Config(signature_version="s3v4"),
+        )
+    return _client
+
+
+def presign_get(key: str, download_name: str | None = None) -> str:
+    """Short-lived URL for reading a private R2 object. Pass download_name to force a download."""
+    params = {"Bucket": R2Config.R2_BUCKET, "Key": key}
+    if download_name:
+        safe = download_name.replace('"', "").replace("\r", "").replace("\n", "")
+        params["ResponseContentDisposition"] = f'attachment; filename="{safe}"'
+    return _r2_client().generate_presigned_url(
+        "get_object", Params=params, ExpiresIn=R2Config.R2_PRESIGN_EXPIRES_SECONDS
+    )
+
+
+def presign_put(key: str, content_type: str) -> str:
+    """Short-lived URL the browser uses to upload one object straight to R2."""
+    return _r2_client().generate_presigned_url(
+        "put_object",
+        Params={"Bucket": R2Config.R2_BUCKET, "Key": key, "ContentType": content_type},
+        ExpiresIn=R2Config.R2_PRESIGN_EXPIRES_SECONDS,
+    )
+
+
+def to_gallery_public_image(asset: MediaAssetEntity) -> GalleryPublicImage:
+    """Client-gallery view of an asset: presigned thumbnail for the grid, presigned original for full view."""
+    return GalleryPublicImage(
         media_asset_id=asset.media_asset_id,
-        url=url,
+        url=presign_get(asset.storage_key),
+        thumbnail_url=presign_get(asset.thumbnail_key),
+        download_url=presign_get(asset.storage_key, download_name=asset.file_name),
         width_px=asset.width_px,
         height_px=asset.height_px,
         alt_text=asset.alt_text,
     )
-
-
-def to_media_public_list(assets: Iterable[MediaAssetEntity]) -> list[MediaPublic]:
-    return [m for m in (to_media_public(a) for a in assets) if m is not None]
-
-
-def collect_media_ids(content: Any) -> set[int]:
-    """Walk CMS JSON and collect every integer stored under the 'media_asset_id' key."""
-    found: set[int] = set()
-    if isinstance(content, dict):
-        for key, value in content.items():
-            if key == MEDIA_REF_KEY and isinstance(value, int) and not isinstance(value, bool):
-                found.add(value)
-            else:
-                found |= collect_media_ids(value)
-    elif isinstance(content, list):
-        for item in content:
-            found |= collect_media_ids(item)
-    return found
