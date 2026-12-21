@@ -3,6 +3,8 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .Common import ImagePath
+
 
 class PackageCreate(BaseModel):
     name: str = Field(min_length=1, max_length=200)
@@ -13,6 +15,7 @@ class PackageCreate(BaseModel):
     price: Decimal | None = Field(default=None, ge=0, max_digits=10, decimal_places=2)
     price_max: Decimal | None = Field(default=None, ge=0, max_digits=10, decimal_places=2)
     features: list[str] = Field(default_factory=list)
+    image: ImagePath | None = None
     sort_order: int = 0
     is_active: bool = True
 
@@ -26,6 +29,7 @@ class PackageUpdate(BaseModel):
     price: Decimal | None = Field(default=None, ge=0, max_digits=10, decimal_places=2)
     price_max: Decimal | None = Field(default=None, ge=0, max_digits=10, decimal_places=2)
     features: list[str] | None = None
+    image: ImagePath | None = None
     sort_order: int | None = None
     is_active: bool | None = None
 
@@ -51,3 +55,4 @@ class PackagePublicResponse(BaseModel):
     price: Decimal | None
     price_max: Decimal | None
     features: list[str]
+    image: str | None

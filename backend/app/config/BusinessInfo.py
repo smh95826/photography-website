@@ -10,5 +10,6 @@ class BusinessInfo:
     facebook: str | None = None
     pinterest: str | None = None
     slogan: str | None = "Your catchy slogan"
+    subslogan: str | None = None
 
 BUSINESS_INFO = BusinessInfo()

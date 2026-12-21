@@ -27,6 +27,8 @@ class PackageEntity(TimestampAddIn, BaseEntity):
     price_max: Mapped[Decimal | None] = mapped_column(Numeric(10, 2))
     # Bullet list shown on the pricing page.
     features: Mapped[list[str]] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
+    # Photo shown beside the package, relative to the frontend's public images folder.
+    image: Mapped[str | None]
     sort_order: Mapped[int] = mapped_column(server_default="0")
     is_active: Mapped[bool] = mapped_column(server_default=true())
 

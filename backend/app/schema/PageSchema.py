@@ -1,22 +1,22 @@
 from datetime import datetime
-from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from .Common import SLUG_PATTERN
+from .ContentSchema import PageContent
 
 
 class PageCreate(BaseModel):
     slug: str = Field(min_length=1, max_length=200, pattern=SLUG_PATTERN)
     title: str = Field(min_length=1, max_length=200)
-    draft_content: dict[str, Any] = Field(default_factory=dict)
+    draft_content: PageContent = Field(default_factory=PageContent)
 
 
 class PageUpdate(BaseModel):
     """Edits always go to the draft. Publishing copies draft_content to published_content."""
 
     title: str | None = Field(default=None, min_length=1, max_length=200)
-    draft_content: dict[str, Any] | None = None
+    draft_content: PageContent | None = None
 
 
 class PageResponse(PageCreate):
@@ -25,7 +25,7 @@ class PageResponse(PageCreate):
     model_config = ConfigDict(from_attributes=True)
 
     page_id: int
-    published_content: dict[str, Any] | None
+    published_content: PageContent | None
     published_at: datetime | None
     created_timestamp: datetime
     updated_timestamp: datetime
@@ -38,5 +38,5 @@ class PagePublicResponse(BaseModel):
 
     slug: str
     title: str
-    published_content: dict[str, Any]
+    published_content: PageContent
     published_at: datetime | None

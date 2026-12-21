@@ -10,3 +10,4 @@ class SiteSettingsResponse(BaseModel):
     facebook: str | None = None
     pinterest: str | None = None
     slogan: str | None = None
+    subslogan: str | None = None
